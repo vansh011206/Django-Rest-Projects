@@ -20,7 +20,7 @@ from django.urls import path,include
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("students/", include("students.urls")),
-    
+    # path("employees/", include("Employees.urls")),
     
     
     #API Endpoints

@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "students",
     "api",
-
+    "Employees",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
