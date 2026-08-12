@@ -10,6 +10,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from Employees.models import Employees
 from rest_framework import mixins, generics , viewsets
+from .paginations import CustomPagination
 
 # Create your views here.
 
@@ -180,6 +181,7 @@ class EmployeesViewSet(viewsets.ModelViewSet):
     queryset = Employees.objects.all()
     serializer_class = EmployeeSerializer
     lookup_field = 'emp_id'
+    pagination_class = CustomPagination
     
 
 class BlogView(generics.ListCreateAPIView):
