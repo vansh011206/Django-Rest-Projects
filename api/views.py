@@ -11,6 +11,7 @@ from rest_framework.views import APIView
 from Employees.models import Employees
 from rest_framework import mixins, generics , viewsets
 from .paginations import CustomPagination
+from Employees.filters import EmployeeFilter
 
 # Create your views here.
 
@@ -182,6 +183,7 @@ class EmployeesViewSet(viewsets.ModelViewSet):
     serializer_class = EmployeeSerializer
     lookup_field = 'emp_id'
     pagination_class = CustomPagination
+    filterset_class = EmployeeFilter
     
 
 class BlogView(generics.ListCreateAPIView):
