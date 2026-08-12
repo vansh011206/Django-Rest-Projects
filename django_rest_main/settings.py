@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "students",
     "api",
     "Employees",
+    "blogs",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

@@ -1,5 +1,7 @@
 from django.shortcuts import render
 # from django.http import JsonResponse
+from blogs.models import Blog, Comment
+from blogs.serializers import BlogSerializer, CommentSerializer
 from students.models import Student
 from .serializers import EmployeeSerializer, StudentSerializer
 from rest_framework import status
@@ -178,3 +180,23 @@ class EmployeesViewSet(viewsets.ModelViewSet):
     queryset = Employees.objects.all()
     serializer_class = EmployeeSerializer
     lookup_field = 'emp_id'
+    
+
+class BlogView(generics.ListCreateAPIView):
+    queryset = Blog.objects.all()
+    serializer_class = BlogSerializer
+    
+class CommentView(generics.ListCreateAPIView):
+    queryset = Comment.objects.all()
+    serializer_class = CommentSerializer  
+    
+class BlogDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Blog.objects.all()
+    serializer_class = BlogSerializer
+    lookup_field = 'pk'
+    
+class CommentDetailView(generics.RetrieveUpdateDestroyAPIView): 
+    queryset = Comment.objects.all()
+    serializer_class = CommentSerializer
+    lookup_field = 'pk'    
+          
