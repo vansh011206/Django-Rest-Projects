@@ -172,3 +172,9 @@ def StudentDetailView(request, StudentID):
 #         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+# Model View Set
+
+class EmployeesViewSet(viewsets.ModelViewSet):
+    queryset = Employees.objects.all()
+    serializer_class = EmployeeSerializer
+    lookup_field = 'emp_id'
