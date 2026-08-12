@@ -7,6 +7,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from Employees.models import Employees
+from rest_framework import mixins, generics
 
 # Create your views here.
 
@@ -47,50 +48,86 @@ def StudentDetailView(request, StudentID):
         return Response(status=status.HTTP_204_NO_CONTENT)    
     
 
-class EmployeesView(APIView):
-    def get(self, request):
-        employees = Employees.objects.all()
-        serializer = EmployeeSerializer(employees, many=True)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+# class EmployeesView(APIView):
+#     def get(self, request):
+#         employees = Employees.objects.all()
+#         serializer = EmployeeSerializer(employees, many=True)
+#         return Response(serializer.data, status=status.HTTP_200_OK)
     
-    def post(self, request):
-        serializer = EmployeeSerializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+#     def post(self, request):
+#         serializer = EmployeeSerializer(data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data, status=status.HTTP_201_CREATED)
+#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
     
     
-class EmployeeDetailView(APIView):
-    def get_object(self, emp_id):
-        # this will bring the object of the employee with the given emp_id
-        try:
-            return Employees.objects.get(emp_id=emp_id)
-        except Employees.DoesNotExist:
-            return None
+# class EmployeeDetailView(APIView):
+#     def get_object(self, emp_id):
+#         # this will bring the object of the employee with the given emp_id
+#         try:
+#             return Employees.objects.get(emp_id=emp_id)
+#         except Employees.DoesNotExist:
+#             return None
 
-    def get(self, request, emp_id):
-        employee = self.get_object(emp_id)
-        if employee is None:
-            return Response(status=status.HTTP_404_NOT_FOUND)
-        serializer = EmployeeSerializer(employee)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+#     def get(self, request, emp_id):
+#         employee = self.get_object(emp_id)
+#         if employee is None:
+#             return Response(status=status.HTTP_404_NOT_FOUND)
+#         serializer = EmployeeSerializer(employee)
+#         return Response(serializer.data, status=status.HTTP_200_OK)
  
-    def put(self, request, emp_id):
-        employee = self.get_object(emp_id)
-        if employee is None:
-            return Response(status=status.HTTP_404_NOT_FOUND)
-        serializer = EmployeeSerializer(employee, data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_200_OK)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+#     def put(self, request, emp_id):
+#         employee = self.get_object(emp_id)
+#         if employee is None:
+#             return Response(status=status.HTTP_404_NOT_FOUND)
+#         serializer = EmployeeSerializer(employee, data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data, status=status.HTTP_200_OK)
+#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-    def delete(self, request, emp_id):
-        employee = self.get_object(emp_id)
-        if employee is None:
-            return Response(status=status.HTTP_404_NOT_FOUND)
-        employee.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)    
+#     def delete(self, request, emp_id):
+#         employee = self.get_object(emp_id)
+#         if employee is None:
+#             return Response(status=status.HTTP_404_NOT_FOUND)
+#         employee.delete()
+#         return Response(status=status.HTTP_204_NO_CONTENT)  
+    
+
+# class EmployeesView(mixins.ListModelMixin, mixins.CreateModelMixin, generics.GenericAPIView):
+#     queryset = Employees.objects.all()
+#     serializer_class = EmployeeSerializer
+    
+#     def get(self, request):
+#         return self.list(request)
+#     def post(self, request):
+#         return self.create(request)
+    
+    
+# class EmployeeDetailView(mixins.RetrieveModelMixin, mixins.UpdateModelMixin, mixins.DestroyModelMixin, generics.GenericAPIView):
+#     queryset = Employees.objects.all()
+#     serializer_class = EmployeeSerializer
+#     lookup_field = 'emp_id'
+    
+#     def get(self, request, emp_id):
+#         return self.retrieve(request, emp_id=emp_id)
+    
+#     def put(self, request, emp_id):
+#         return self.update(request, emp_id=emp_id)
+    
+#     def delete(self, request, emp_id):
+#         return self.destroy(request, emp_id=emp_id)  
+
+# Generics
+
+class EmployeesView(generics.ListCreateAPIView):
+    queryset = Employees.objects.all()
+    serializer_class = EmployeeSerializer
+    
+class EmployeeDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Employees.objects.all()
+    serializer_class = EmployeeSerializer
+    lookup_field = 'emp_id'
     
